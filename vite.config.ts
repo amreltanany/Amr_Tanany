@@ -2,6 +2,7 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
+import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname } from 'node:path'
 
@@ -30,6 +31,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      languagePages(),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
@@ -365,6 +367,33 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
           next(err as Error)
         }
       })
+    },
+  }
+}
+/** Gives each language a real URL: /ar/ (same Arabic page as /) and /en/ with English document tags. */
+function languagePages(): Plugin {
+  let outDir = ''
+  return {
+    name: 'language-pages',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      const ar = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8')
+      const title = 'Amr ElTanany | Online Stores &amp; Apps in Egypt'
+      const description = 'Amr ElTanany (amreltanany) builds online stores, mobile apps and company software such as KPI systems, in Egypt.'
+      const en = ar
+        .replace(/<html lang="ar" dir="rtl">/, '<html lang="en" dir="ltr">')
+        .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+        .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, `$1${description}`)
+        .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
+        .replace(/(<link rel="canonical" href=")[^"]*/, '$1https://amreltanany.com/en/')
+        .replace(/(<meta property="og:url" content=")[^"]*/, '$1https://amreltanany.com/en/')
+      for (const [dir, html] of [['ar', ar], ['en', en]]) {
+        fs.mkdirSync(path.join(outDir, dir), { recursive: true })
+        fs.writeFileSync(path.join(outDir, dir, 'index.html'), html)
+      }
     },
   }
 }

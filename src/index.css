@@ -451,10 +451,6 @@ h2 { font-size: clamp(50px, 6.5vw, 102px); margin-bottom: 30px; }
 
 /* Stack */
 .stack { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 12vw, 200px); }
-.stack-list { display: grid; grid-template-columns: 120px 1fr; align-content: start; border-top: 1px solid var(--line); }
-.stack-list p, .stack-list span { border-bottom: 1px solid var(--line); margin: 0; padding: 19px 0; }
-.stack-list p { color: var(--copper-light); font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
-.stack-list span { color: var(--smoke); font-size: 15px; }
 
 /* FAQ */
 .faq { border-top: 1px solid var(--line); }
@@ -504,21 +500,6 @@ h2 { font-size: clamp(50px, 6.5vw, 102px); margin-bottom: 30px; }
 .contact .text-link { color: var(--charcoal); border-color: var(--charcoal); }
 .contact-mark { position: absolute; right: 8%; bottom: 7%; opacity: 0.15; }
 .contact-mark svg { width: 180px; height: auto; filter: grayscale(1) brightness(0.2); }
-
-/* Footer */
-.footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding: 27px clamp(22px, 7vw, 112px);
-  color: #77736c;
-  font-size: 11px;
-}
-.footer div { display: flex; gap: 22px; }
-@media (hover: hover) and (pointer: fine) {
-  .footer a:hover { color: var(--ivory); }
-}
 
 /* Animations */
 .reveal-up { animation: reveal-up 0.75s cubic-bezier(0.23, 1, 0.32, 1) both; }
@@ -783,7 +764,6 @@ h2 { font-size: clamp(50px, 6.5vw, 102px); margin-bottom: 30px; }
 [dir="rtl"] h1, [dir="rtl"] h2 { line-height: 1.18; }
 [dir="rtl"] .eyebrow, [dir="rtl"] .kicker, [dir="rtl"] .mono-label, [dir="rtl"] .section-marker, [dir="rtl"] .hero-caption, [dir="rtl"] .hero-meta,
 [dir="rtl"] .detail-index, [dir="rtl"] .footer, [dir="rtl"] .project-accent, [dir="rtl"] .price-terms li, [dir="rtl"] .price-tabs button { text-transform: none; font-size: 12px; }
-[dir="rtl"] .tag-row span, [dir="rtl"] .stack-list span { font-family: var(--mono); }
 [dir="rtl"] .nav-links button { font-size: 14px; }
 [dir="rtl"] .statement-copy { margin-left: 0; margin-right: clamp(0px, 10vw, 170px); }
 [dir="rtl"] .process-heading, [dir="rtl"] .process-grid, [dir="rtl"] .contact-content { margin-left: 0; margin-right: calc(116px + clamp(20px, 7vw, 108px)); }
@@ -914,3 +894,199 @@ h2 { font-size: clamp(50px, 6.5vw, 102px); margin-bottom: 30px; }
 .arrow.is-drawn .line { animation: arrow-draw 0.9s cubic-bezier(0.455, 0.03, 0.515, 0.955) 0.5s both; }
 .arrow.is-drawn .tip { animation: arrow-draw 0.3s cubic-bezier(0.455, 0.03, 0.515, 0.955) 1.37s both; }
 @keyframes arrow-draw { from { stroke-dashoffset: 1000; opacity: 0; } 1% { stroke-dashoffset: 1000; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+
+/* ── WhatsApp, free-design banner, testimonials ── */
+.wa-icon { position: relative; display: inline-grid; place-items: center; flex: none; }
+.wa-icon > svg { grid-area: 1 / 1; transform: none !important; }
+.button-wa { background: #25d366; color: #07240f; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) { .button-wa:hover { background: #4be183; } }
+.wa-float {
+  position: fixed; z-index: 40; right: calc(18px + env(safe-area-inset-right)); bottom: calc(24px + env(safe-area-inset-bottom));
+  width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%;
+  background: #25d366; color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); transition: transform 0.25s ease-out;
+}
+[dir="rtl"] .wa-float { right: auto; left: calc(18px + env(safe-area-inset-left)); }
+@media (hover: hover) { .wa-float:hover { transform: scale(1.07); } }
+/* Back-to-top shares the corner in English, so it sits above the WhatsApp button */
+.to-top { right: calc(23px + env(safe-area-inset-right)); bottom: calc(96px + env(safe-area-inset-bottom)); }
+[dir="rtl"] .to-top { bottom: calc(29px + env(safe-area-inset-bottom)); }
+/* Room under the last footer line so the floating buttons never sit on a link */
+
+.offer {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+  padding: 22px clamp(22px, 7vw, 112px); border-block: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(196, 123, 87, 0.16), rgba(37, 211, 102, 0.08));
+}
+.offer p { margin: 0; flex: 1 1 320px; font-size: 17px; line-height: 1.6; }
+.offer .button { white-space: normal; text-align: center; }
+
+.testimonials { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: clamp(20px, 7vw, 108px); border-top: 1px solid var(--line); }
+.testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.testimonial-grid figure { margin: 0; padding: 28px; border: 1px solid var(--line); background: var(--charcoal-2); }
+.testimonial-grid blockquote { margin: 0 0 22px; font-size: 17px; line-height: 1.7; }
+.testimonial-grid figcaption { display: grid; gap: 4px; }
+.testimonial-grid figcaption span { color: var(--smoke); font-size: 13px; }
+
+/* The hero headline is a full sentence now, so it is set smaller than other h1s */
+.hero h1 { font-size: clamp(40px, 5vw, 76px); line-height: 1.04; letter-spacing: -0.055em; }
+[dir="rtl"] .hero h1 { line-height: 1.32; }
+.hero-intro { max-width: 480px; }
+
+.contact-main { margin-top: 46px; min-height: 62px; padding: 0 30px; font-size: 18px; }
+.contact .contact-actions { margin-top: 30px; }
+
+/* Long category ("All"): too many dots for the gutter or the image, keep the counter */
+.slider-controls.many .gutter-dots { gap: 7px; }
+.slider-controls.many .gutter-dots button.active { height: 20px; }
+@media (max-width: 900px) {
+  .slider-controls.many .slider-dots { display: none; }
+}
+@media (max-width: 800px) {
+  .testimonials { grid-template-columns: 1fr; gap: 30px; }
+  .offer .button { width: 100%; }
+  .contact-main { width: 100%; white-space: normal; text-align: center; }
+}
+.hero h1 { font-size: clamp(40px, 4.4vw, 68px); }
+/* The floating button owns the bottom corner: keep the hero side note above it */
+.hero-side-note { bottom: 150px; }
+@media (max-width: 800px) { .hero-side-note { bottom: 90px; } }
+/* Arabic tabs need the Arabic font (the mono font has no Arabic letters); "1 / 3" always reads left to right */
+[dir="rtl"] .case-category-rail .category-tabs button { font-family: 'IBM Plex Sans Arabic', sans-serif; }
+.gutter-count { direction: ltr; }
+.hero h1 { text-wrap: balance; }
+.slider-count { direction: ltr; }
+
+/* Text links: a short copper line that completes on hover / keyboard focus */
+.text-link, .case-link, .nav-links .nav-cta { position: relative; border-bottom: 0; padding-bottom: 8px; }
+.text-link::after, .case-link::after, .nav-cta::after {
+  content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 28%; height: 1px; background: var(--copper);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact .text-link::after { background: var(--charcoal); }
+.text-link:hover::after, .case-link:hover::after, .nav-cta:hover::after,
+.text-link:focus-visible::after, .case-link:focus-visible::after, .nav-cta:focus-visible::after { width: 100%; }
+
+/* ── Companies, small under the hero sentence ── */
+.clients { margin-top: 26px; }
+.clients .mono-label { margin: 0 0 12px; }
+.clients-row { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
+.clients-row a { display: grid; place-items: center; }
+.clients-row img { width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 0.35s, opacity 0.35s, transform 0.35s; }
+.clients-row a:hover img, .clients-row a:focus-visible img { filter: none; opacity: 1; transform: translateY(-2px); }
+@media (max-width: 420px) { .clients-row { gap: 14px 18px; } }
+
+/* Short desktop screens: keep the hero buttons above the fold now that logos sit under the sentence */
+@media (min-width: 801px) and (max-height: 760px) {
+  .hero { padding-top: 100px; align-items: start; min-height: 0; }
+  .hero h1 { font-size: clamp(40px, 3.7vw, 54px); margin-bottom: 16px; }
+  .hero-intro { margin-bottom: 0; }
+  .clients { margin-top: 14px; }
+  .hero-actions { margin-top: 20px; }
+}
+/* Phones: all four logos on one line */
+@media (max-width: 480px) {
+  .clients-row { flex-wrap: nowrap; justify-content: space-between; gap: 10px; }
+  .clients-row a { min-width: 0; }
+  .clients-row img { max-width: 100%; zoom: 0.8; }
+}
+/* Logos always stay on one line, shrinking when the column is narrow */
+.clients-row { flex-wrap: nowrap; gap: clamp(10px, 2vw, 28px); }
+.clients-row a { min-width: 0; }
+.clients-row img { max-width: 100%; }
+
+
+/* ── Which technology fits: comparison table ── */
+.tech-table { width: 100%; align-self: start; border-collapse: collapse; border-top: 1px solid var(--line); text-align: start; }
+.tech-table th, .tech-table td { padding: 17px 0; padding-inline-end: 18px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: start; font-weight: 400; line-height: 1.6; }
+.tech-table thead th { color: #77736c; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+.tech-table tbody th { color: var(--copper-light); font-family: var(--mono); font-size: 14px; white-space: nowrap; }
+.tech-table td { color: var(--ivory); font-size: 15px; }
+.tech-table td + td { color: var(--smoke); font-size: 14px; }
+[dir="rtl"] .tech-table tbody th bdi { font-family: var(--mono); }
+@media (max-width: 1100px) { .stack { grid-template-columns: minmax(0, 1fr); gap: 50px; } }
+@media (max-width: 600px) {
+  .tech-table, .tech-table tbody, .tech-table tr, .tech-table tbody th, .tech-table td { display: block; }
+  .tech-table thead { display: none; }
+  .tech-table tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tech-table tbody th, .tech-table td { padding: 2px 0; border: 0; }
+}
+[dir="rtl"] .tech-table thead th { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 13px; }
+
+/* ── Footer ── */
+.site-footer {
+  position: relative; display: grid; justify-items: center; gap: 22px; text-align: center;
+  padding: 130px 22px calc(110px + env(safe-area-inset-bottom));
+}
+.footer-wave { position: absolute; top: -2px; left: 0; width: 100%; height: clamp(48px, 7vw, 100px); fill: var(--copper); }
+.site-footer .wordmark { font-size: 24px; }
+.footer-mail { color: var(--ivory); font-family: var(--mono); font-size: clamp(15px, 2.2vw, 20px); padding-bottom: 6px; background: linear-gradient(var(--copper), var(--copper)) no-repeat center bottom / 28% 1px; transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+[dir="rtl"] .footer-mail { font-family: var(--mono); }
+.footer-mail:hover, .footer-mail:focus-visible { background-size: 100% 1px; }
+.footer-social { display: flex; gap: 14px; }
+.footer-social a { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--ivory); transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.25s; }
+.footer-social a > svg { width: 20px; height: 20px; }
+.footer-social .wa-icon svg { width: auto; height: auto; }
+.footer-social a:hover, .footer-social a:focus-visible { background: var(--copper); border-color: var(--copper); color: var(--charcoal); transform: translateY(-3px); }
+/* 404 page: no coloured section above it, so no wave and less room */
+.nf ~ .site-footer { padding-top: 34px; padding-bottom: 40px; }
+/* With many projects the dot row on the image is wider than the image: gutter dots / counter are enough */
+.slider-controls.many .slider-dots { display: none; }
+
+/* Logo colors on hover: the colored file sits on top of the plain one and they cross-fade */
+.clients-row a > img { grid-area: 1 / 1; }
+.clients-row a img.logo-color { opacity: 0; filter: none; }
+.clients-row a:hover img.logo-color, .clients-row a:focus-visible img.logo-color { opacity: 1; }
+.clients-row a:hover:has(.logo-color) img:not(.logo-color), .clients-row a:focus-visible:has(.logo-color) img:not(.logo-color) { opacity: 0; }
+
+/* The vertical note needs the Arabic font, the mono font breaks Arabic letters apart */
+[dir="rtl"] .hero-side-note { font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 12px; }
+
+/* A tab with a single package keeps a normal card width */
+.price-grid[style*="--cols: 1"] { max-width: 420px; }
+
+/* ── Hero: the picture is a faded background and the copy sits centred on it ── */
+section.hero { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: max(620px, 100svh); padding: 120px 22px 80px; text-align: center; }
+section.hero .hero-visual { position: absolute; inset: 0 0 -90px 0; z-index: 0; min-height: 0; }
+section.hero .hero-image-wrap { position: absolute; inset: 0; height: auto; min-height: 0; }
+section.hero .hero-image-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.38; }
+section.hero .hero-image-wrap::after { background: radial-gradient(ellipse 62% 58% at 50% 48%, rgba(17, 17, 15, 0.82), rgba(17, 17, 15, 0.35) 75%, rgba(17, 17, 15, 0.15)), linear-gradient(to bottom, transparent 55%, var(--charcoal) 92%); }
+section.hero .hero-caption, section.hero .hero-side-note { display: none; }
+section.hero .hero-copy { position: relative; z-index: 1; max-width: 900px; display: flex; flex-direction: column; align-items: center; }
+section.hero h1 { font-size: clamp(40px, 5.6vw, 82px); margin-bottom: 22px; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55); }
+section.hero .hero-intro { max-width: 560px; margin: 0; color: #d8d2c9; font-size: 18px; }
+section.hero .clients { margin-top: 28px; width: 100%; max-width: 640px; }
+section.hero .clients .mono-label { color: var(--smoke); }
+section.hero .clients-row { justify-content: center; }
+section.hero .hero-actions { justify-content: center; margin-top: 30px; }
+@media (max-height: 760px) and (min-width: 801px) {
+  section.hero { padding: 100px 22px 40px; }
+  section.hero h1 { font-size: clamp(40px, 4.6vw, 64px); margin-bottom: 14px; }
+  section.hero .clients { margin-top: 18px; }
+  section.hero .hero-actions { margin-top: 22px; }
+}
+
+/* Toolkit: breathing room between the section label and the headline */
+.stack-intro .section-marker { margin-bottom: 44px; }
+
+/* Partners, under the footer links */
+.footer-partners { margin-top: 18px; padding-top: 24px; border-top: 1px solid var(--line); width: min(360px, 100%); }
+.footer-partners .mono-label { margin: 0 0 16px; color: var(--smoke); }
+.footer-partners .clients-row { justify-content: center; gap: 44px; }
+
+/* ── Responsive pass (phones, tablets, large screens) ── */
+@media (max-width: 800px) {
+  /* easier to tap */
+  .mobile-toggle { width: 44px; height: 44px; display: grid; place-items: center; }
+  /* every category visible: wrap instead of a hidden sideways scroll */
+  .case-category-rail .category-tabs { flex-wrap: wrap; overflow: visible; }
+  /* the counter moves to the top so it never covers the project label */
+  .slider-count { top: 12px; bottom: auto; }
+}
+@media (max-width: 900px) {
+  /* project pictures keep their own shape instead of being cropped to a wide strip */
+  .project-media { width: 100%; max-width: 520px; justify-self: center; }
+  .project-card .project-image { aspect-ratio: 448 / 515; height: auto; }
+  /* the hero does not stretch to a full tall screen */
+  section.hero { min-height: 620px; }
+}
+@media (min-width: 1001px) { .price-grid[style*="--cols: 2"] { max-width: 1100px; } }

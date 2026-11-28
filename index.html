@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="<!-- figma:lang -->">
+<html lang="<!-- figma:lang -->" dir="rtl">
   <head>
     <!-- figma:head-start -->
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title><!-- figma:title --></title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <meta name="google-site-verification" content="RJ5xQew5oGkwOO3uT1Iy7ttZO0IGb0Y_KlzxzCFvavI" />
-    <link rel="canonical" href="https://amreltanany.com/" />
-    <meta property="og:url" content="https://amreltanany.com/" />
+    <link rel="canonical" href="https://amreltanany.com/ar/" />
+    <link rel="alternate" hreflang="ar" href="https://amreltanany.com/ar/" />
+    <link rel="alternate" hreflang="en" href="https://amreltanany.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://amreltanany.com/" />
+    <meta property="og:url" content="https://amreltanany.com/ar/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Amr ElTanany" />
     <script type="application/ld+json">
@@ -29,6 +32,7 @@
           "description": "Web designer and full-stack developer in Egypt building fast, credible websites and digital systems.",
           "address": { "@type": "PostalAddress", "addressCountry": "EG" },
           "sameAs": [
+            "https://www.facebook.com/AmrElTanany.SoftwareDeveloper",
             "https://github.com/amreltanany",
             "https://www.instagram.com/amr_eltanany_"
           ]
@@ -52,7 +56,7 @@
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
       var fresh = !nav || nav.type === "navigate";                              // not reload / back_forward
       var internal = document.referrer && document.referrer.indexOf(location.origin) === 0; // came from our own site
-      var home = location.pathname === base || location.pathname === base + "index.html";
+      var home = location.pathname.indexOf(base) === 0 && /^((ar|en)\/?)?(index\.html)?$/.test(location.pathname.slice(base.length));
       if (force || (home && fresh && !internal)) { d.classList.add("loading"); setTimeout(function () { d.classList.remove("loading"); }, 3400); }
     } catch (e) {} })();
     </script>
